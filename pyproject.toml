@@ -1,0 +1,24 @@
+[project]
+name="transaction-flow"
+version="0.2.0"
+requires-python=">=3.13,<3.14"
+dependencies=["boto3==1.45.8","pydantic==2.14.4","aws-lambda-powertools==3.42.2"]
+[project.optional-dependencies]
+client=["moto[s3,dynamodb,sqs]","click==8.5.1"]
+[project.scripts]
+platform="clients.cli:cli"
+[build-system]
+requires=["hatchling==1.27.0"]
+build-backend="hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages=["src/flow","clients","scripts"]
+[dependency-groups]
+dev=["pytest","pytest-cov","moto[s3,dynamodb,sqs]","ruff","mypy","locust","openapi-spec-validator","pip-audit","jsonschema","detect-secrets", "pyyaml"]
+[tool.mypy]
+ignore_missing_imports=true
+check_untyped_defs=true
+[tool.pytest.ini_options]
+testpaths=["tests"]
+pythonpath=["."]
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I","B","UP"]

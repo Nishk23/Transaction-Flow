@@ -1,0 +1,5 @@
+{"transaction_id": "T1", "transaction_date": "2026-01-02", "customer_id": "C1", "product_id": "P1", "quantity": "3", "unit_price": "0.10", "currency": "EUR", "payment_status": "paid"}
+{"transaction_id": "T2", "transaction_date": "2026-01-02", "customer_id": "C2", "product_id": "P2", "quantity": "2", "unit_price": "12.50", "currency": "USD", "payment_status": "paid"}
+{"transaction_id": "T1", "transaction_date": "2026-01-03", "customer_id": "C1", "product_id": "P1", "quantity": "4", "unit_price": "0.10", "currency": "EUR", "payment_status": "paid"}
+{"transaction_id": "T3", "transaction_date": "2026-02-30", "customer_id": "C3", "product_id": "P2", "quantity": "1", "unit_price": "1.00", "currency": "USD", "payment_status": "paid"}
+{"transaction_id": "T3", "transaction_date": "2026-02-28", "customer_id": "C3", "product_id": "P2", "quantity": "1", "unit_price": "1.00", "currency": "USD", "payment_status": "paid"}

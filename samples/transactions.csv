@@ -1,0 +1,6 @@
+transaction_id,transaction_date,customer_id,product_id,quantity,unit_price,currency,payment_status
+T1,2026-01-02,C1,P1,3,0.10,EUR,paid
+T2,2026-01-02,C2,P2,2,12.50,USD,paid
+T1,2026-01-03,C1,P1,4,0.10,EUR,paid
+T3,2026-02-30,C3,P2,1,1.00,USD,paid
+T3,2026-02-28,C3,P2,1,1.00,USD,paid

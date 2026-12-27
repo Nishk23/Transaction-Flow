@@ -1,0 +1,30 @@
+name: Validate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          version: '0.14.0'
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.14.5
+          terraform_wrapper: false
+      - run: make setup
+      - run: make check test local
+      - run: make security
+      - run: |
+          url=https://github.com/aquasecurity/trivy/releases/download/v0.77.0
+          curl -fsSLO "$url/trivy_0.77.0_Linux-64bit.tar.gz"
+          curl -fsSL "$url/trivy_0.77.0_checksums.txt" | grep 'trivy_0.77.0_Linux-64bit.tar.gz' | sha256sum -c -
+          tar xzf trivy_0.77.0_Linux-64bit.tar.gz trivy
+          PATH="$PWD:$PATH" make infrastructure
